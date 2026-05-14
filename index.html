@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script defer type="text/javascript" src="js/calculator.js"></script>
+    <script defer type="text/javascript" src="js/clock.js"></script>
+    <style>
+        .operation-btn {
+
+        }   
+        .operation-btn:hover {
+            background: #e0e0e0;
+        }
+        .operation-btn.clicked {
+            background: #007cba;
+            color: white;
+            border-color: #005a87;
+        }
+
+        #clear-all-btn{ grid-area: clear; background-color: rgb(252, 148, 148);}
+        #backspace-btn{ grid-area: back; }
+        #one{ grid-area: one; }
+        #two{ grid-area: two; }
+        #three{ grid-area: three; }
+        #four{ grid-area: four; }
+        #five{ grid-area: five; }
+        #six{ grid-area: six; }
+        #seven{ grid-area: seven; }
+        #eight{ grid-area: eight; }
+        #nine{ grid-area: nine; }
+        #zero{ grid-area: zero; }
+        #addition{ grid-area: plus; }
+        #subtraction{ grid-area: minus; }
+        #multiplication{ grid-area: star; }
+        #division{ grid-area: slash; }
+        #equals-btn{ grid-area: equals; }
+        .calculator-grid {
+            display: inline-grid;
+
+            gap: .5em;
+            /* width: fit-content; */
+            margin: 1em 0;
+
+            grid-template-areas: 
+            "clear clear back plus"
+            "one two three minus"
+            "four five six star"
+            "seven eight nine slash"
+            "zero comma equals equals";
+
+            grid-template-columns: repeat(4, 4em);
+            grid-template-rows: repeat(5, 3em);
+        }
+        .button-pressed {
+            /* transform: scale(0.95); */
+            background-color: #d2d2d2;
+            /* box-shadow: inset 2px 2px 4px rgba(0,0,0,0.3); */
+            transition: all 0.1s ease;
+            border:1px solid gray;
+        }
+
+        .button-normal {
+            transition: all 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    {{template "header"}}
+    <div id="clock">Time: xx:xx:xx</div>
+    <h1>Hallo Welt</h1>
+     <div id="calculator" style="font-size: 1.2em;">
+        <h4>Taschenrechner</h4>
+        <p><input type="checkbox" id="activate-calculator"><label for="activate-calculator">Tastatureingabe aktivieren?</label></p>
+        <pre class="pre" id="result" style="font-size: 1.5em;">(Warte auf Zahleneingabe)</pre>
+        <div class="calculator-grid">
+            <button id="clear-all-btn"><large><b>CLEAR</b></large></button>
+            <button id="backspace-btn"><large><b>⏎</b></large></button>
+
+            <button id="one" class="number-btn" data-num="1"><large><b>1</b></large></button>
+            <button id="two" class="number-btn" data-num="2"><large><b>2</b></large></button>
+            <button id="three" class="number-btn" data-num="3"><large><b>3</b></large></button>
+
+            <button id="four" class="number-btn" data-num="4"><large><b>4</b></large></button>
+            <button id="five" class="number-btn" data-num="5"><large><b>5</b></large></button>
+            <button id="six" class="number-btn" data-num="6"><large><b>6</b></large></button>
+
+            <button id="seven" class="number-btn" data-num="7"><large><b>7</b></large></button>
+            <button id="eight" class="number-btn" data-num="8"><large><b>8</b></large></button>
+            <button id="nine" class="number-btn" data-num="9"><large><b>9</b></large></button>
+
+            <button id="addition" class="operation-btn" data-op="+"><large><b>+</b></large></button>
+            <button id="subtraction" class="operation-btn" data-op="-"><large><b>-</b></large></button>
+            <button id="multiplication" class="operation-btn" data-op="*"><large><b>*</b></large></button>
+            <button id="division" class="operation-btn" data-op="/"><large><b>/</b></large></button>
+            <button id="equals-btn"><large><b>=</b></large></button>
+            
+            <button id="zero" class="number-btn zero" data-num="0"><large><b>0</b></large></button>
+            <button class="comma-btn" id="comma-btn"><large><b>,</b></large></button>
+        </div>
+        <pre class="pre" id="cache" style="margin-top:0;padding-top:0; font-size: 1.5em;">(Cache)</pre>
+        
+    </div>
+</body>
+</html>
